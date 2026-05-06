@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="shortcut icon" href="krk.jpg" type="image/x-icon">
+    <style>
+        button:focus {
+            background: green;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" id="n1" placeholder="primer numero">
+    <input type="text" id="n2" placeholder="segungo numero">
+    <button onclick="sumar()">sumar</button>
+    <button onclick="multiplicar()">mutiplicar</button>
+    <b id="r"></b>
+    <hr>
+    <input type="range" min="0" max="255" id="rojo" onchange="color()"><b>rojo</b>
+    <input type="range" min="0" max="255" id="verde" onchange="color()"><b>verde</b>
+    <input type="range" min="0" max="255" id="azul" onchange="color()"><b>azul</b>
+    <button id="rutelarusa" onclick="colorear()">Nuevocolor</button>
+    <hr>
+    <div id="tiempo"></div>
+    <button onclick="start()">Iniciar</button>
+    <button onclick="pause()">Pausar</button>
+    <button onclick="reset()">Reiniciar</button>
+    <script>
+        function sumar() {
+            let n1 = document.getElementById("n1").value
+            let n2 = document.getElementById("n2").value
+            let r = document.getElementById("r")
+            r.innerHTML = Number(n1) + Number(n2)
+        }
+        function multiplicar() {
+            let n1 = document.getElementById("n1").value
+            let n2 = document.getElementById("n2").value
+            let r = document.getElementById("r")
+            r.innerHTML = Number(n1) * Number(n2)
+        }
+        function color() {
+            let r = document.getElementById("rojo").value
+            let g = document.getElementById("verde").value
+            let b = document.getElementById("azul").value
+            document.body.style.backgroundColor = `rgb(${r},${g},${b})`
+        }
+        function colorear() {
+            document.getElementById("rutelarusa").style.backgroundColor = `rgb(${r()},${r()},${r()})`
+        }
+        function r() {
+            return Math.floor(Math.random() * 256)
+        }
+        let s = 0
+        let intervalo = null
+        function conteo() {
+            s++
+            document.getElementById("tiempo").innerHTML = s
+        }
+        function start() {
+            if (intervalo) return
+            intervalo = setInterval(conteo, 0.1)
+        }
+        function pause() {
+            clearInterval(intervalo)
+            intervalo = null
+        }
+        function reset() {
+            pause()
+            s = 0
+            document.getElementById("tiempo").innerHTML = s
+        }
+    </script>
+</body>
+
+</html>
